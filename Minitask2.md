@@ -1,4 +1,4 @@
-# ERD E-Wallet
+# Sistem E-Wallet
 
 ```mermaid
 erDiagram
