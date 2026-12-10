@@ -11,7 +11,6 @@ kategori {
 rak_buku {
     int id_rak PK
     string nama_rak
-    string lokasi
 }
 
 buku {
