@@ -1,4 +1,5 @@
-# Mermaid
+# Sistem Perpustakaan
+## Mermaid
 ```mermaid
 erDiagram
 
@@ -44,6 +45,7 @@ kategori ||--o{ buku : "memiliki"
 petugas ||--o{ peminjaman : "mengatur"
 buku ||--o{ peminjaman : "dipinjam"
 ```
+## dbdiagram
 ```
 Table kategori {
   id_kategori int [pk]
@@ -83,8 +85,6 @@ Table peminjaman {
 }
 
 
-
-
 Ref: "petugas"."id_petugas" < "peminjaman"."id_petugas"
 
 Ref: "buku"."id_rak" ?> "rak_buku"."id_rak"
@@ -93,6 +93,8 @@ Ref: "kategori"."id_kategori" < "buku"."id_kategori"
 
 Ref: "peminjaman"."id_buku" ?> "buku"."id_buku"
 ```
+
+## Penjelasan relasi
 1. Rak buku dan buku (one to many)
 - Satu rak buku bisa menyimpan nol atau banyak buku.
 - Satu buku disimpan pada satu rak buku.
