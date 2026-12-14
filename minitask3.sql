@@ -1,3 +1,9 @@
+DROP TABLE IF EXISTS book_lendings;
+DROP TABLE IF EXISTS books;
+DROP TABLE IF EXISTS categories;
+DROP TABLE IF EXISTS bookshelves;
+DROP TABLE IF EXISTS librarians;
+
 CREATE TABLE categories (
     id INT GENERATED ALWAYS AS IDENTITY PRIMARY KEY,
     name VARCHAR(50) NOT NULL
@@ -12,25 +18,25 @@ CREATE TABLE books (
     id INT GENERATED ALWAYS AS IDENTITY PRIMARY KEY,
     categories_id INT NOT NULL REFERENCES categories(id),
     bookshelves_id INT NOT NULL REFERENCES bookshelves(id),
-    title VARCHAR(100),
-    author VARCHAR(50),
-    publisher VARCHAR(50),
-    publication_year SMALLINT
+    title VARCHAR(100) NOT NULL,
+    author VARCHAR(50) NOT NULL,
+    publisher VARCHAR(50) NOT NULL,
+    publication_date DATE NOT NULL
 );
 
 CREATE TABLE librarians (
     id INT GENERATED ALWAYS AS IDENTITY PRIMARY KEY,
-    name VARCHAR(50),
+    name VARCHAR(50) NOT NULL,
     phone_number VARCHAR(15)
 );
 
-CREATE TABLE book_loans (
+CREATE TABLE book_lendings (
     id INT GENERATED ALWAYS AS IDENTITY PRIMARY KEY,
     librarians_id INT NOT NULL REFERENCES librarians(id),
     books_id INT NOT NULL REFERENCES books(id),
-    name VARCHAR(50),
-    borrow_date DATE,
-    due_date DATE,
+    name VARCHAR(50) NOT NULL,
+    borrow_date DATE NOT NULL,
+    due_date DATE NOT NULL,
     return_date DATE
 );
 
@@ -58,17 +64,17 @@ INSERT INTO bookshelves (name) VALUES
 ('Rak E1'),
 ('Rak E2');
 
-INSERT INTO books (categories_id, bookshelves_id, title, author, publisher, publication_year) VALUES
-(1, 1, 'Laskar Pelangi', 'Andrea Hirata', 'Bentang Pustaka', 2005),
-(2, 2, 'Clean Code', 'Robert C. Martin', 'Prentice Hall', 2008),
-(3, 3, 'Sejarah Indonesia Modern', 'M.C. Ricklefs', 'Serambi', 2008),
-(4, 4, 'A Brief History of Time', 'Stephen Hawking', 'Bantam Books', 1988),
-(5, 5, 'La Tahzan', 'Aidh al-Qarni', 'Qisthi Press', 2003),
-(6, 6, 'Sekolahnya Manusia', 'Munif Chatib', 'Kaifa', 2009),
-(7, 7, 'Steve Jobs', 'Walter Isaacson', 'Simon & Schuster', 2011),
-(8, 8, 'Si Juki', 'Faza Meonk', 'Bukune', 2011),
-(9, 9, 'Rich Dad Poor Dad', 'Robert Kiyosaki', 'Warner Books', 2000),
-(10, 10, 'Filosofi Teras', 'Henry Manampiring', 'Kompas', 2018);
+INSERT INTO books (categories_id, bookshelves_id, title, author, publisher, publication_date) VALUES
+(1, 1, 'Laskar Pelangi', 'Andrea Hirata', 'Bentang Pustaka', '2005-01-01'),
+(2, 2, 'Clean Code', 'Robert C. Martin', 'Prentice Hall', '2008-08-01'),
+(3, 3, 'Sejarah Indonesia Modern', 'M.C. Ricklefs', 'Serambi', '2008-01-01'),
+(4, 4, 'A Brief History of Time', 'Stephen Hawking', 'Bantam Books', '1988-03-01'),
+(5, 5, 'La Tahzan', 'Aidh al-Qarni', 'Qisthi Press', '2003-01-01'),
+(6, 6, 'Sekolahnya Manusia', 'Munif Chatib', 'Kaifa', '2009-01-01'),
+(7, 7, 'Steve Jobs', 'Walter Isaacson', 'Simon & Schuster', '2011-10-24'),
+(8, 8, 'Si Juki', 'Faza Meonk', 'Bukune', '2011-01-01'),
+(9, 9, 'Rich Dad Poor Dad', 'Robert Kiyosaki', 'Warner Books', '2000-04-01'),
+(10, 10, 'Filosofi Teras', 'Henry Manampiring', 'Kompas', '2018-11-26');
 
 INSERT INTO librarians (name, phone_number) VALUES
 ('Andi Saputra', '081200000001'),
@@ -82,7 +88,7 @@ INSERT INTO librarians (name, phone_number) VALUES
 ('Indra Wijaya', '081200000009'),
 ('Joko Susilo', '081200000010');
 
-INSERT INTO book_loans (librarians_id, books_id, name, borrow_date, due_date, return_date) VALUES
+INSERT INTO book_lendings (librarians_id, books_id, name, borrow_date, due_date, return_date) VALUES
 (1, 1, 'Rina', '2026-11-02', '2026-11-09', '2026-11-08'),
 (2, 2, 'Fajar', '2026-11-05', '2026-11-12', '2026-11-12'),
 (3, 3, 'Sari', '2026-11-10', '2026-11-17', '2026-11-20'),
@@ -98,4 +104,4 @@ SELECT * FROM categories;
 SELECT * FROM bookshelves;
 SELECT * FROM books;
 SELECT * FROM librarians;
-SELECT * FROM book_loans;
+SELECT * FROM book_lendings;
