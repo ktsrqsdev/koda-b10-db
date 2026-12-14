@@ -68,7 +68,7 @@ INSERT INTO movies_actors (movie_id, actor_id, role) VALUES
 (6, 6, 'Nina');
 
 SELECT * FROM movies;
-SELECT * FROM movies WHERE EXTRACT(YEAR FROM release_date) > 2000;
-SELECT * FROM actors WHERE first_name ILIKE '%s';
-SELECT * FROM movies WHERE rating BETWEEN 5 AND 7 AND EXTRACT(YEAR FROM release_date) BETWEEN 2004 AND 2006;
-SELECT * FROM movies WHERE rating = 6;
+SELECT title, release_date FROM movies WHERE EXTRACT(YEAR FROM release_date) > 2000;
+SELECT first_name, last_name FROM actors WHERE first_name ILIKE '%s';
+SELECT title, rating, release_date FROM movies WHERE rating BETWEEN 5 AND 7 AND EXTRACT(YEAR FROM release_date) BETWEEN 2004 AND 2006;
+SELECT title, rating FROM movies WHERE rating = 6;
