@@ -57,7 +57,8 @@ INSERT INTO movies (id, title, release_date, rating, director_id, genre_id) VALU
 (6, 'Garis Akhir', '2006-12-31', 7, 3, 2),
 (7, 'Ombak Besar', '2006-07-07', 8, 1, 2),
 (8, 'Teman Lama', '2010-09-09', 6, 2, 3),
-(9, 'Pulang', '2007-02-02', 6.5, 3, 1);
+(9, 'Pulang', '2007-02-02', 6.5, 3, 1),
+(10, 'Malam Panjang', '2012-04-12', 7, 1, 1);
 
 INSERT INTO movies_actors (movie_id, actor_id, role) VALUES
 (1, 1, 'Arman'),
@@ -67,7 +68,19 @@ INSERT INTO movies_actors (movie_id, actor_id, role) VALUES
 (5, 5, 'Ucup'),
 (6, 6, 'Nina');
 
-SELECT * FROM movies;
+INSERT INTO movies_actors (movie_id, actor_id, role) VALUES
+(2, 1, 'Bayu'),
+(3, 1, 'Doni'),
+(4, 1, 'Rudi'),
+(5, 1, 'Tono'),
+(6, 1, 'Hendra'),
+(1, 2, 'Fajar'),
+(5, 2, 'Galih'),
+(7, 2, 'Kapten Jaya'),
+(8, 2, 'Andi'),
+(9, 2, 'Yusuf');
+
+SELECT * FROM movies_actors;
 SELECT title, release_date FROM movies WHERE EXTRACT(YEAR FROM release_date) > 2000;
 SELECT first_name, last_name FROM actors WHERE first_name ILIKE '%s';
 SELECT title, rating, release_date FROM movies WHERE rating BETWEEN 5 AND 7 AND EXTRACT(YEAR FROM release_date) BETWEEN 2004 AND 2006;
