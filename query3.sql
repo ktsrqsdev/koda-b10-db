@@ -1,42 +1,40 @@
 SELECT 
     d.id,
     concat_ws(' ', d.first_name, d.last_name) AS "director name",
-    COUNT(DISTINCT m.genre_id) AS "jumlah genre"
+    COUNT(DISTINCT m.genre_id) AS "genre count"
 FROM directors d
 LEFT JOIN movies m ON m.director_id = d.id
 GROUP BY d.id
 ORDER BY d.id;
 
--- SELECT * FROM movies_acto;
+-- SELECT * FROM movies_actor;
 
-SELECT
-    a.id, 
+SELECT 
     concat_ws(' ', a.first_name, a.last_name) AS "actor name",
-    COUNT(ma.role) AS "jumlah role"
+    COUNT(ma.role) AS "role count"
 FROM actors a
 JOIN movies_actors ma ON ma.actor_id = a.id
-GROUP BY a.id
+GROUP BY concat_ws(' ', a.first_name, a.last_name)
 HAVING COUNT(ma.role) > 5;
 
 -- SELECT * FROM movies;
 
 SELECT 
-    d.id,
     concat_ws(' ', d.first_name, d.last_name) AS "director name",
-    COUNT(m.id) AS "jumlah movie"
+    COUNT(m.id) AS "movie count"
 FROM directors d
 JOIN movies m ON m.director_id = d.id
-GROUP BY d.id
-ORDER BY "jumlah movie" DESC
+GROUP BY concat_ws(' ', d.first_name, d.last_name)
+ORDER BY "movie count" DESC
 LIMIT 1;
 
 SELECT 
-    EXTRACT(YEAR FROM release_date) AS "tahun",
-    COUNT(*) AS "jumlah movie"
+    EXTRACT(YEAR FROM release_date) AS "year",
+    COUNT(*) AS "movie count"
 FROM movies
 WHERE release_date IS NOT NULL
-GROUP BY tahun
-ORDER BY "jumlah movie" DESC
+GROUP BY EXTRACT(YEAR FROM release_date)
+ORDER BY "movie count" DESC
 LIMIT 1;
 
 SELECT
