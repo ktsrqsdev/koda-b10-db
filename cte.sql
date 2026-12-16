@@ -33,15 +33,29 @@ WHERE total_price > 30;
 
 -- cari product yang hanya terjual 1 kali dan siapa pembelinya
 
+-- WITH sold_once AS (
+--     SELECT product
+--     FROM sales
+--     GROUP BY product
+--     HAVING COUNT(*) = 1
+-- )
+-- SELECT s.product, s.customer_id
+-- FROM sales s
+-- JOIN sold_once o ON o.product = s.product;
+
 WITH sold_once AS (
-    SELECT product
+    SELECT
+        product,
+        COUNT(*) AS total_sold
     FROM sales
     GROUP BY product
-    HAVING COUNT(*) = 1
 )
-SELECT s.product, s.customer_id
+SELECT
+    s.product,
+    s.customer_id
 FROM sales s
-JOIN sold_once o ON o.product = s.product;
+JOIN sold_once o ON o.product = s.product
+WHERE o.total_sold = 1;
 
 
 -- cari total penjualan tiap product yang minimal terjual 7 unit
@@ -64,17 +78,33 @@ VALUES ('Laptop', 1000), ('Phone', 600), ('Tablet', 400);
 INSERT INTO Sales2 (product_id, quantity)
 VALUES (1, 5), (2, 10), (3, 7), (1, 3);
 
+-- WITH unit_total AS (
+--     SELECT 
+--         product_id, 
+--         SUM(quantity) AS "unit_sold"
+--     FROM Sales2
+--     GROUP BY product_id
+--     HAVING SUM(quantity) >= 7
+-- )
+-- SELECT 
+--     p.name,
+--     ut.unit_sold,
+--     ut.unit_sold * p.price AS "total_sales"
+-- FROM unit_total ut
+-- JOIN Products2 p ON p.id = ut.product_id;
+
+
 WITH unit_total AS (
-    SELECT 
-        product_id, 
-        SUM(quantity) AS "unit_sold"
+    SELECT
+        product_id,
+        SUM(quantity) AS unit_sold
     FROM Sales2
     GROUP BY product_id
-    HAVING SUM(quantity) >= 7
 )
-SELECT 
+SELECT
     p.name,
     ut.unit_sold,
-    ut.unit_sold * p.price AS "total_sales"
+    ut.unit_sold * p.price AS total_sales
 FROM unit_total ut
-JOIN Products2 p ON p.id = ut.product_id;
+JOIN Products2 p ON p.id = ut.product_id
+WHERE ut.unit_sold >= 7;
